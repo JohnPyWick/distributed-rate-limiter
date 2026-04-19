@@ -1,0 +1,19 @@
+{
+  "id": 0,
+  "run_id": 19,
+  "algorithm": "gcra",
+  "route_key": "GET:/bench-scn-near-limit/gcra",
+  "requests": 17461,
+  "allowed": 9189,
+  "throttled": 0,
+  "errors": 8272,
+  "p50_millis": 68,
+  "p95_millis": 153,
+  "p99_millis": 220,
+  "mean_millis": 72.90624821029724,
+  "overshoot": 0,
+  "false_throttle_rate": 0,
+  "raw_json": "",
+  "markdown_summary": "",
+  "created_at": "0001-01-01T00:00:00Z"
+}

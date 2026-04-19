@@ -1,0 +1,19 @@
+{
+  "id": 0,
+  "run_id": 6,
+  "algorithm": "fixed-window",
+  "route_key": "GET:/bench-real-baseline/fixed-window",
+  "requests": 245029,
+  "allowed": 100,
+  "throttled": 244929,
+  "errors": 0,
+  "p50_millis": 2,
+  "p95_millis": 5,
+  "p99_millis": 7,
+  "mean_millis": 2.1054609862506073,
+  "overshoot": 0,
+  "false_throttle_rate": 0.9995918850421787,
+  "raw_json": "",
+  "markdown_summary": "",
+  "created_at": "0001-01-01T00:00:00Z"
+}

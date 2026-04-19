@@ -1,0 +1,170 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: showcase-rate-limiter
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      containers:
+        - name: gateway
+          image: showcase-rate-limiter/gateway:latest
+          envFrom:
+            - configMapRef:
+                name: rate-limiter-config
+          env:
+            - name: HTTP_ADDR
+              value: ":8080"
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: showcase-rate-limiter
+spec:
+  selector:
+    app: gateway
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin
+  namespace: showcase-rate-limiter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin
+  template:
+    metadata:
+      labels:
+        app: admin
+    spec:
+      containers:
+        - name: admin
+          image: showcase-rate-limiter/admin:latest
+          envFrom:
+            - configMapRef:
+                name: rate-limiter-config
+          env:
+            - name: HTTP_ADDR
+              value: ":8081"
+          ports:
+            - containerPort: 8081
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin
+  namespace: showcase-rate-limiter
+spec:
+  selector:
+    app: admin
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rule-sync-worker
+  namespace: showcase-rate-limiter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rule-sync-worker
+  template:
+    metadata:
+      labels:
+        app: rule-sync-worker
+    spec:
+      containers:
+        - name: rule-sync-worker
+          image: showcase-rate-limiter/rule-sync-worker:latest
+          envFrom:
+            - configMapRef:
+                name: rate-limiter-config
+          env:
+            - name: HTTP_ADDR
+              value: ":8091"
+          ports:
+            - containerPort: 8091
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: throttle-worker
+  namespace: showcase-rate-limiter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: throttle-worker
+  template:
+    metadata:
+      labels:
+        app: throttle-worker
+    spec:
+      containers:
+        - name: throttle-worker
+          image: showcase-rate-limiter/throttle-worker:latest
+          envFrom:
+            - configMapRef:
+                name: rate-limiter-config
+          env:
+            - name: HTTP_ADDR
+              value: ":8092"
+          ports:
+            - containerPort: 8092
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-upstream
+  namespace: showcase-rate-limiter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-upstream
+  template:
+    metadata:
+      labels:
+        app: mock-upstream
+    spec:
+      containers:
+        - name: mock-upstream
+          image: showcase-rate-limiter/mock-upstream:latest
+          env:
+            - name: HTTP_ADDR
+              value: ":8082"
+          ports:
+            - containerPort: 8082
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-upstream
+  namespace: showcase-rate-limiter
+spec:
+  selector:
+    app: mock-upstream
+  ports:
+    - name: http
+      port: 8082
+      targetPort: 8082

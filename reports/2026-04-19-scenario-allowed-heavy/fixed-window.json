@@ -1,0 +1,19 @@
+{
+  "id": 0,
+  "run_id": 18,
+  "algorithm": "fixed-window",
+  "route_key": "GET:/bench-scn-allowed-heavy/fixed-window",
+  "requests": 48400,
+  "allowed": 48252,
+  "throttled": 0,
+  "errors": 148,
+  "p50_millis": 1,
+  "p95_millis": 11,
+  "p99_millis": 28,
+  "mean_millis": 2.793388429752066,
+  "overshoot": 0,
+  "false_throttle_rate": 0,
+  "raw_json": "",
+  "markdown_summary": "",
+  "created_at": "0001-01-01T00:00:00Z"
+}

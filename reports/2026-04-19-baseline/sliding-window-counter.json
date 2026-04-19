@@ -1,0 +1,19 @@
+{
+  "id": 0,
+  "run_id": 6,
+  "algorithm": "sliding-window-counter",
+  "route_key": "GET:/bench-real-baseline/sliding-window-counter",
+  "requests": 250917,
+  "allowed": 100,
+  "throttled": 250817,
+  "errors": 0,
+  "p50_millis": 2,
+  "p95_millis": 5,
+  "p99_millis": 7,
+  "mean_millis": 2.0432892151587976,
+  "overshoot": 0,
+  "false_throttle_rate": 0.9996014618379783,
+  "raw_json": "",
+  "markdown_summary": "",
+  "created_at": "0001-01-01T00:00:00Z"
+}

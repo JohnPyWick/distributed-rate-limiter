@@ -1,0 +1,19 @@
+{
+  "id": 0,
+  "run_id": 14,
+  "algorithm": "gcra",
+  "route_key": "GET:/bench-cap3-gcra-c1/gcra",
+  "requests": 61795,
+  "allowed": 61795,
+  "throttled": 0,
+  "errors": 0,
+  "p50_millis": 0,
+  "p95_millis": 0,
+  "p99_millis": 1,
+  "mean_millis": 0.011182134476899426,
+  "overshoot": 0,
+  "false_throttle_rate": 0,
+  "raw_json": "",
+  "markdown_summary": "",
+  "created_at": "0001-01-01T00:00:00Z"
+}

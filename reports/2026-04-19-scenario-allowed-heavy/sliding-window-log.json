@@ -1,0 +1,19 @@
+{
+  "id": 0,
+  "run_id": 18,
+  "algorithm": "sliding-window-log",
+  "route_key": "GET:/bench-scn-allowed-heavy/sliding-window-log",
+  "requests": 9272,
+  "allowed": 8949,
+  "throttled": 0,
+  "errors": 323,
+  "p50_millis": 14,
+  "p95_millis": 38,
+  "p99_millis": 49,
+  "mean_millis": 16.766393442622952,
+  "overshoot": 0,
+  "false_throttle_rate": 0,
+  "raw_json": "",
+  "markdown_summary": "",
+  "created_at": "0001-01-01T00:00:00Z"
+}
